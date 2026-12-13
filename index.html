@@ -105,8 +105,16 @@
   .title-row { display: flex; align-items: center; gap: 18px; }
   .title-row h1 { flex: 1 1 auto; min-width: 0; }
   .portrait { flex: 0 0 auto; width: clamp(88px, 18vw, 128px); aspect-ratio: 1 / 1.08;
-    object-fit: cover; object-position: 50% 70%; border-radius: 16px;
-    border: 2px solid rgba(163,230,53,.8); box-shadow: 0 14px 38px rgba(0,0,0,.55); }
+    object-fit: cover; object-position: 50% 70%; border-radius: 6px;
+    border: 6px solid #2a1c12; outline: 2px solid rgba(255,214,160,.75);
+    transform: rotate(-2.5deg);
+    box-shadow: 0 18px 44px rgba(0,0,0,.65), inset 0 0 0 2px rgba(255,255,255,.15); }
+  /* étalonnage par plan, comme les vignettes de l'original */
+  body[data-plan="1"] .grade { background: linear-gradient(180deg, rgba(255,150,70,.75), rgba(255,110,50,.18) 50%, rgba(90,40,14,.55)); }
+  body[data-plan="2"] .grade { background: linear-gradient(180deg, rgba(150,130,255,.4), rgba(90,70,200,.1) 50%, rgba(40,26,90,.5)); }
+  body[data-plan="3"] .grade { background: linear-gradient(180deg, rgba(255,170,90,.6), rgba(255,130,70,.12) 45%, rgba(80,36,12,.5)); }
+  body[data-plan="4"] .grade { background: linear-gradient(180deg, rgba(255,170,200,.42), rgba(255,140,180,.1) 50%, rgba(90,30,60,.48)); }
+  body[data-plan="5"] .grade { background: linear-gradient(180deg, rgba(255,190,120,.5), rgba(163,230,53,.08) 55%, rgba(30,40,16,.55)); }
   .portrait.logo { aspect-ratio: 1; border-radius: 50%; object-position: 50% 50%; }
   .lede { margin: 12px 0 0; font-size: clamp(15px, 4vw, 18px); line-height: 1.45;
     color: rgba(238,244,234,.95); max-width: 34em; text-shadow: 0 2px 16px rgba(0,0,0,.85); }
@@ -305,13 +313,13 @@ function initScene() {
 
   /* az = azimut d'orbite (rad, 360° libre ensuite), pol = hauteur, r = distance */
   var PLANS = [
-    { tab: "Ouverture", accent: "#a3e635", az: 0.32, pol: 1.4, r: 14.5, tgt: [0, 2.15, 0],
-      kicker: "PLAN 01 — OUVERTURE · MARS 360°",
+    { tab: "Ouverture", accent: "#a3e635", az: 0.32, pol: 1.38, r: 13, tgt: [0.4, 2.3, 0.3],
+      kicker: "PLAN 01 — LE PORTRAIT · FACE À MARS",
       title: "Jonathan<br><em>Cindano</em>",
       lede: "Full Stack Developer à Lyon — 6 ans d'expérience. Backends Spring Boot & Quarkus, React web et mobile. @snooker4real · Open to work. Orbite à 360° autour du dodo, zoome, explore.",
       metrics: [["6 ans", "d'expérience"], ["Spring Boot · Quarkus", "backend"], ["React", "web & mobile"], ["Open to work", "@snooker4real"]] },
-    { tab: "Parcours", accent: "#7dd3fc", az: -0.85, pol: 1.32, r: 14.5, tgt: [0, 2.15, 0],
-      kicker: "PLAN 02 — PARCOURS & FORMATION",
+    { tab: "Parcours", accent: "#7dd3fc", az: -0.85, pol: 1.3, r: 12.5, tgt: [0, 2.0, 0],
+      kicker: "PLAN 02 — L'ATELIER · PARCOURS & FORMATION",
       title: "Le<br><em>parcours</em>",
       lede: "Formation : Human Booster Lyon (2021) · Lyon II (2019–2021) · Lycée Gustave Eiffel, Lille (2017–2019).",
       timeline: [
@@ -321,8 +329,8 @@ function initScene() {
         ["2019–2021", "Lidency Media", "CMS et sites clients"]
       ],
       metrics: [] },
-    { tab: "Compétences", accent: "#c4b5fd", az: 1.25, pol: 1.28, r: 15, tgt: [0, 2.25, 0],
-      kicker: "PLAN 03 — COMPÉTENCES",
+    { tab: "Compétences", accent: "#c4b5fd", az: 1.25, pol: 1.08, r: 13.5, tgt: [0, 1.7, 0],
+      kicker: "PLAN 03 — GRIP LAB · COMPÉTENCES MESURÉES",
       title: "Stack<br><em>complète</em>",
       lede: "",
       skills: [
@@ -331,8 +339,8 @@ function initScene() {
         ["Quarkus", 70], ["Python / Django", 70], ["Web3 smart contracts", 70]
       ],
       metrics: [] },
-    { tab: "Services", accent: "#fb923c", az: 2.75, pol: 1.16, r: 16, tgt: [0, 2.4, 0],
-      kicker: "PLAN 04 — SERVICES",
+    { tab: "Services", accent: "#fb923c", az: 2.75, pol: 1.22, r: 14, tgt: [0, 2.3, 0],
+      kicker: "PLAN 04 — VIGNETTES · SERVICES",
       title: "Ce que je<br><em>construis</em>",
       lede: "Et j'écris sur mon blog Substack — retours d'expérience, Java, produit et terrain.",
       services: [
@@ -342,12 +350,12 @@ function initScene() {
         ["Web3 & Blockchain", "Smart contracts et intégrations décentralisées."]
       ],
       metrics: [] },
-    { tab: "Projets", accent: "#f9a8d4", az: -2.25, pol: 1.34, r: 14.5, tgt: [0, 2.15, 0],
-      kicker: "PLAN 05 — PROJETS · 17",
+    { tab: "Projets", accent: "#f9a8d4", az: -2.25, pol: 1.3, r: 13, tgt: [0, 2.2, 0],
+      kicker: "PLAN 05 — FEUILLES RATTRAPÉES · PROJETS · 17",
       title: "Après<br><em>les heures</em>",
       lede: "", projects: true, metrics: [] },
-    { tab: "Final", accent: "#a3e635", az: 0.02, pol: 1.42, r: 16.5, tgt: [0, 2.5, 0],
-      kicker: "PLAN 06 — FINAL · OPEN TO WORK",
+    { tab: "Final", accent: "#a3e635", az: 0.02, pol: 1.4, r: 15, tgt: [0, 2.4, 0],
+      kicker: "PLAN 06 — LA PLAQUE · OPEN TO WORK",
       title: "sudo<br><em>dodo</em>",
       lede: "Le dodo a disparu de la Terre, pas du code — direction Mars. @sudo.dodo sur YouTube, Instagram, TikTok, @snooker4real côté code, et mon blog Substack. Full Stack Developer à Lyon, Open to work : parlons-en.",
       metrics: [["@sudo.dodo", "partout"], ["@snooker4real", "code"], ["Open to work", "Lyon"]] }
@@ -1020,7 +1028,183 @@ function initScene() {
       gFinal.add(star);
     }
   })();
-  var planGroups = [null, gCGI, gFid, gOrange, gProj, gFinal];
+  /* ===== réalignement « What the Hand Remembers » : grammaire des plans =====
+     première personne, geste porté à travers la coupe, lectures AR ancrées.
+     Inspiré, jamais copié : aucun élément de l'original. */
+  function textSprite(text, color, scale) {
+    var tex = canvasTex(512, 128, function (x, w, h) {
+      x.fillStyle = "rgba(8,10,14,.72)";
+      x.beginPath(); x.roundRect(6, 22, w - 12, h - 44, 18); x.fill();
+      x.strokeStyle = color; x.lineWidth = 3; x.stroke();
+      x.fillStyle = "#f4f7ee"; x.font = "700 44px 'JetBrains Mono', monospace";
+      x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(text, w / 2, h / 2 + 2);
+    });
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: tex, transparent: true, opacity: 0, depthWrite: false }));
+    sp.scale.set(scale || 2.6, (scale || 2.6) / 4, 1);
+    return sp;
+  }
+
+  /* PLAN 01 — le portrait encadré, tenu près de la main, face à Mars */
+  var portraitFrame = new THREE.Group();
+  portraitFrame.position.set(3.55, 2.75, 3.1);
+  world.add(portraitFrame);
+  var portraitMats = [];
+  (function () {
+    var frameMat = std(0x2a1c12, 0.45, 0.35);
+    frameMat.transparent = true;
+    var frame = mesh(rbox(1.72, 1.98, 0.09, 0.03), frameMat);
+    portraitFrame.add(frame); portraitMats.push(frameMat);
+    var photoMat = new THREE.MeshBasicMaterial({
+      map: loadPhoto("assets/jonathan-pro.jpg"), transparent: true, toneMapped: false });
+    var photo = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.76), photoMat);
+    photo.position.z = 0.055;
+    portraitFrame.add(photo); portraitMats.push(photoMat);
+    var glassMat = new THREE.MeshBasicMaterial({
+      map: softDot, color: 0xfff2dd, transparent: true, opacity: 0.22,
+      depthWrite: false, blending: THREE.AdditiveBlending });
+    var glass = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.76), glassMat);
+    glass.position.z = 0.07;
+    portraitFrame.add(glass); portraitMats.push(glassMat);
+    portraitFrame.userData.glassMat = glassMat;
+  })();
+  var portraitFade = 1;
+
+  /* PLAN 02 — l'atelier : plaques du parcours effleurées, lumière chaude */
+  var gAtelier = planGroup();
+  (function () {
+    var lamp = glowSprite(0xffb877, 7.5, 0.4);
+    lamp.material = regMat(gAtelier, lamp.material);
+    lamp.position.set(-4.4, 4.6, -3.4);
+    gAtelier.add(lamp);
+    var warm = new THREE.PointLight(0xffa860, 26, 22, 1.8);
+    warm.position.set(-4.4, 4.6, -3.4);
+    gAtelier.add(warm);
+    [["CGI", "2021–2023"], ["Fiducial", "2023–2026"],
+     ["Orange · Scalian", "2026"], ["Lidency", "2019–2021"]].forEach(function (row, i) {
+      var a = -0.9 + i * 0.62;
+      var plaque = mesh(rbox(1.9, 1.25, 0.08, 0.03),
+        regMat(gAtelier, std(0x3a2a1c, 0.6, 0.15)));
+      plaque.position.set(Math.sin(a) * 5.4, 2.5 + (i % 2) * 0.85, -Math.cos(a) * 5.4 + 0.6);
+      plaque.lookAt(0, 2.6, 0.6);
+      gAtelier.add(plaque);
+      var label = textSprite(row[0] + " " + row[1], "#ffb877", 2.1);
+      label.material = regMat(gAtelier, label.material);
+      label.position.copy(plaque.position).add(new THREE.Vector3(0, 0.95, 0));
+      gAtelier.add(label);
+    });
+  })();
+
+  /* PLAN 03 — GRIP LAB : grille de points projetée, lectures AR ancrées,
+     jauges de « pression » = niveau de compétence */
+  var gGrip = planGroup();
+  var gripLabels = [];
+  (function () {
+    var n = 23, pos = new Float32Array(n * n * 3), idx = 0;
+    for (var gx = 0; gx < n; gx++) for (var gz = 0; gz < n; gz++) {
+      pos[idx++] = (gx - (n - 1) / 2) * 0.48;
+      pos[idx++] = 0.07;
+      pos[idx++] = (gz - (n - 1) / 2) * 0.48;
+    }
+    var gridGeo = new THREE.BufferGeometry();
+    gridGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    var grid = new THREE.Points(gridGeo, regMat(gGrip, new THREE.PointsMaterial({
+      size: 0.085, map: softDot, color: 0xc4b5fd, transparent: true,
+      depthWrite: false, blending: THREE.AdditiveBlending })));
+    grid.userData.baseOpacity = 0.75;
+    gGrip.add(grid);
+    [["JavaScript 90 %", 90], ["React 85 %", 85], ["Java/Spring 85 %", 85],
+     ["SQL 80 %", 80], ["Quarkus 70 %", 70], ["CI/CD 75 %", 75]].forEach(function (sk, i) {
+      var a = i / 6 * Math.PI * 2 + 0.4;
+      var x = Math.cos(a) * 4.3, z = Math.sin(a) * 4.3;
+      var h = sk[1] / 100 * 2.4;
+      var gauge = mesh(rbox(0.34, h, 0.34, 0.04),
+        regMat(gGrip, std(0x8b7fd4, 0.4, 0.2,
+          { emissive: new THREE.Color(0x4c1d95) })));
+      gauge.position.set(x, h / 2, z);
+      gGrip.add(gauge);
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.022, 8, 40),
+        regMat(gGrip, new THREE.MeshBasicMaterial({ color: 0xc4b5fd })));
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(x, 0.09, z);
+      gGrip.add(ring);
+      var label = textSprite(sk[0], "#c4b5fd", 2.3);
+      label.material = regMat(gGrip, label.material);
+      label.position.set(x, h + 0.62, z);
+      label.userData = { baseY: h + 0.62, ph: i * 1.1 };
+      gGrip.add(label); gripLabels.push(label);
+    });
+  })();
+
+  /* PLAN 04 — vignettes gestuelles : tuiles tap / clavier / cloche / cube */
+  var gServices = planGroup();
+  var svcTiles = [];
+  (function () {
+    [["TAP", "Mobile Apps"], ["</>", "Web Development"],
+     ["♪", "Web Design"], ["⬡", "Web3 & Blockchain"]].forEach(function (sv, i) {
+      var a = -1.05 + i * 0.7;
+      var tile = new THREE.Group();
+      tile.position.set(Math.sin(a) * 5.6, 2.9 + (i % 2) * 0.7, -Math.cos(a) * 5.6 + 0.8);
+      var plate = mesh(rbox(1.65, 1.65, 0.09, 0.06),
+        regMat(gServices, std(0x40260f, 0.5, 0.2,
+          { emissive: new THREE.Color(0x7c2d12) })));
+      tile.add(plate);
+      var glyph = textSprite(sv[0], "#fb923c", 1.7);
+      glyph.material = regMat(gServices, glyph.material);
+      glyph.position.set(0, 0.18, 0.12);
+      tile.add(glyph);
+      var name = textSprite(sv[1], "#fb923c", 2.0);
+      name.material = regMat(gServices, name.material);
+      name.position.set(0, -1.18, 0.12);
+      tile.add(name);
+      tile.lookAt(0, 2.9, 0.8);
+      tile.userData = { baseY: tile.position.y, ph: i * 1.35 };
+      gServices.add(tile); svcTiles.push(tile);
+    });
+  })();
+
+  /* PLAN 05 — feuilles rattrapées : particules qui tombent autour des orbes */
+  var leafCount = lowPower ? 70 : 150;
+  var leafPos = new Float32Array(leafCount * 3), leafData = [];
+  for (var li = 0; li < leafCount; li++) {
+    leafData.push({ x: (Math.random() - 0.5) * 13, y: Math.random() * 6.5,
+      z: (Math.random() - 0.5) * 13, sp: 0.35 + Math.random() * 0.6,
+      ph: Math.random() * 6.28 });
+  }
+  var leafGeo = new THREE.BufferGeometry();
+  leafGeo.setAttribute("position", new THREE.BufferAttribute(leafPos, 3));
+  var leaves = new THREE.Points(leafGeo, regMat(gProj, new THREE.PointsMaterial({
+    size: 0.16, map: softDot, color: 0xf9a8d4, transparent: true,
+    depthWrite: false, blending: THREE.AdditiveBlending })));
+  leaves.userData.baseOpacity = 0.8;
+  gProj.add(leaves);
+
+  /* PLAN 06 — la plaque posée, reflet au sol comme le miroir final */
+  (function () {
+    var plaqueMat = std(0x241812, 0.4, 0.4);
+    var plaque = mesh(rbox(2.1, 2.1, 0.1, 0.04), regMat(gFinal, plaqueMat));
+    plaque.position.set(2.7, 1.35, 2.2);
+    plaque.rotation.set(-0.12, 0.5, 0);
+    gFinal.add(plaque);
+    var logoMat = new THREE.MeshBasicMaterial({
+      map: loadPhoto("assets/logo-sudo-dodo.jpg"), transparent: true, toneMapped: false });
+    var logo = new THREE.Mesh(new THREE.CircleGeometry(0.88, 40), regMat(gFinal, logoMat));
+    logo.position.set(0, 0, 0.06);
+    plaque.add(logo);
+    var reflMat = new THREE.MeshBasicMaterial({
+      map: loadPhoto("assets/logo-sudo-dodo.jpg"), transparent: true,
+      toneMapped: false, depthWrite: false });
+    var refl = new THREE.Mesh(new THREE.CircleGeometry(1.05, 40), regMat(gFinal, reflMat));
+    refl.rotation.x = -Math.PI / 2;
+    refl.position.set(2.7, 0.045, 2.75);
+    refl.scale.set(1, 1.7, 1);
+    refl.userData.baseOpacity = 0.3;
+    gFinal.add(refl);
+    gFinal.userData.refl = refl;
+  })();
+
+  var planGroups = [null, gAtelier, gGrip, gServices, gProj, gFinal];
 
   /* explosions de particules */
   var bursts = [];
@@ -1195,11 +1379,14 @@ function initScene() {
     });
   }
 
+  var handReachT = -1; /* geste porté à travers la coupe, comme l'original */
   function goTo(i, force) {
     i = Math.max(0, Math.min(PLANS.length - 1, i));
     if (i === current && panelInner.innerHTML && !force) return;
     var same = i === current;
     current = i;
+    document.body.dataset.plan = i;
+    if (!same && !reduced) handReachT = 0;
     var plan = PLANS[i];
     document.documentElement.style.setProperty("--accent", plan.accent);
     document.getElementById("planNow").textContent = "0" + (i + 1);
@@ -1454,7 +1641,15 @@ function initScene() {
     dodoParts.glint.position.x = 0.34 + Math.sin(camAz) * 0.3;
 
     /* main tendue qui flotte, balise qui pulse, fenêtres chaudes */
-    hand.position.y = 1.9 + Math.sin(t * 0.75) * 0.14 * calm + hop * 0.35;
+    var reach = 0;
+    if (handReachT >= 0) {
+      handReachT += dt / 1.9;
+      if (handReachT >= 1) handReachT = -1;
+      else reach = Math.sin(handReachT * Math.PI);
+    }
+    hand.position.y = 1.9 + Math.sin(t * 0.75) * 0.14 * calm + hop * 0.35 + reach * 0.55;
+    hand.position.x = 5.9 - reach * 1.5;
+    hand.position.z = 4.6 - reach * 1.15;
     /* quand la caméra orbite du côté de la main, elle passerait plein cadre
        en avant-plan : on l'estompe en douceur au lieu de la montrer coupée */
     var handAz = Math.atan2(hand.position.x, hand.position.z);
@@ -1465,7 +1660,56 @@ function initScene() {
     hand.userData.plane.material.opacity = handFade;
     hand.visible = handFade > 0.13;
     hand.userData.plane.rotation.z = -0.03 + Math.sin(t * 0.5) * 0.025 * calm -
-      (hopT >= 0 ? Math.sin(hopT * Math.PI) * 0.07 : 0);
+      (hopT >= 0 ? Math.sin(hopT * Math.PI) * 0.07 : 0) - reach * 0.1;
+
+    /* portrait encadré : présent à l'ouverture, effacé ensuite, reflet glissant */
+    portraitFade += ((current === 0 ? 1 : 0) - portraitFade) * Math.min(1, dt * 2.6);
+    portraitFrame.visible = portraitFade > 0.02;
+    if (portraitFrame.visible) {
+      portraitFrame.rotation.y = Math.atan2(
+        camera.position.x - portraitFrame.position.x,
+        camera.position.z - portraitFrame.position.z);
+      portraitFrame.rotation.z = -0.045 + Math.sin(t * 0.6) * 0.02 * calm;
+      portraitFrame.position.y = 2.75 + Math.sin(t * 0.75 + 0.4) * 0.12 * calm + reach * 0.3;
+      portraitMats.forEach(function (m) { m.opacity = portraitFade; });
+      portraitFrame.userData.glassMat.opacity =
+        portraitFade * (0.1 + Math.abs(Math.sin(camAz * 1.3 + t * 0.35)) * 0.3);
+    }
+
+    /* lectures AR du GRIP LAB, vignettes services, feuilles, reflet final */
+    if (gGrip.visible) gripLabels.forEach(function (label) {
+      label.position.y = label.userData.baseY +
+        Math.sin(t * 1.7 + label.userData.ph) * 0.07 * calm;
+    });
+    if (gServices.visible) svcTiles.forEach(function (tile, ti) {
+      var beat = Math.max(0, Math.sin(t * 1.9 - ti * 1.57));
+      tile.position.y = tile.userData.baseY + Math.sin(t * 1.4 + tile.userData.ph) * 0.14 * calm
+        + beat * beat * 0.22 * calm;
+      tile.rotation.z = Math.sin(t * 1.1 + tile.userData.ph) * 0.045 * calm;
+    });
+    if (gProj.visible) {
+      var lArr = leaves.geometry.attributes.position.array;
+      leafData.forEach(function (leaf, li2) {
+        leaf.y -= dt * leaf.sp * calm;
+        if (leaf.y < 0.05) leaf.y = 6.5;
+        lArr[li2 * 3] = leaf.x + Math.sin(t * 1.3 + leaf.ph) * 0.55;
+        lArr[li2 * 3 + 1] = leaf.y;
+        lArr[li2 * 3 + 2] = leaf.z + Math.cos(t * 1.1 + leaf.ph) * 0.4;
+      });
+      leaves.geometry.attributes.position.needsUpdate = true;
+    }
+    if (gFinal.visible && gFinal.userData.refl) {
+      gFinal.userData.refl.scale.x = 1 + Math.sin(t * 2.2) * 0.06 * calm;
+    }
+
+    /* push-in lent pendant la lecture automatique, comme le plan vaisseau */
+    if (playing && !camTween && controls && !reduced) {
+      var pushOff = camera.position.clone().sub(controls.target);
+      if (pushOff.length() > controls.minDistance + 1.2) {
+        pushOff.multiplyScalar(1 - dt * 0.014);
+        camera.position.copy(controls.target).add(pushOff);
+      }
+    }
     handShadow.material.opacity = (0.42 - Math.sin(t * 0.75) * 0.05 * calm) * handFade;
     var pulse = 0.5 + 0.5 * Math.sin(t * 3.4);
     roverParts.beaconGlow.material.opacity = 0.2 + pulse * 0.55;
@@ -1558,6 +1802,14 @@ function initScene() {
   });
 
   renderPanel();
+  document.body.dataset.plan = 0;
+  /* ouverture en push-in lent face à Mars, comme le premier plan de l'original */
+  if (!reduced) {
+    var startOff = camera.position.clone().sub(new THREE.Vector3().fromArray(PLANS[0].tgt));
+    camera.position.copy(new THREE.Vector3().fromArray(PLANS[0].tgt))
+      .add(startOff.multiplyScalar(1.38));
+    flyTo(PLANS[0], 3.4);
+  }
   document.documentElement.style.setProperty("--accent", PLANS[0].accent);
   for (var t2 = 0; t2 < tabs.length; t2++) tabs[t2].setAttribute("aria-current", t2 === 0 ? "true" : "false");
   prevBtn.disabled = true;
